@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore hackathons, coding competitions and technology workshops on DevDock.">
+    <title>Explore Events | DevDock</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">DEVDOCK<span>.</span></a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="events.html" class="active">Explore Events</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+
+        <a href="index.html" class="nav-button">Back Home ↗</a>
+    </header>
+
+    <main class="events-page">
+
+        <section class="events-hero">
+            <p class="eyebrow">YOUR NEXT OPPORTUNITY STARTS HERE</p>
+            <h1>Explore <span>Events.</span></h1>
+            <p>Discover hackathons, coding competitions and tech events.</p>
+        </section>
+
+        <section class="events-section">
+
+            <div class="events-toolbar">
+                <input
+                    type="search"
+                    id="eventSearch"
+                    placeholder="Search events..."
+                    aria-label="Search events"
+                >
+
+                <select id="categoryFilter" aria-label="Filter by category">
+                    <option value="all">All Categories</option>
+                    <option value="hackathon">Hackathon</option>
+                    <option value="coding">Coding</option>
+                    <option value="workshop">Workshop</option>
+                </select>
+
+                <select id="modeFilter" aria-label="Filter by event mode">
+                    <option value="all">All Modes</option>
+                    <option value="online">Online</option>
+                    <option value="offline">Offline</option>
+                </select>
+            </div>
+
+            <div class="events-grid" id="eventsGrid">
+
+                <article class="event-card"
+                    data-category="hackathon"
+                    data-mode="offline">
+                    <span class="event-tag">HACKATHON</span>
+                    <h2>CodeStorm 2026</h2>
+                    <p>Build innovative solutions and compete with talented developers.</p>
+                    <div class="event-info">
+                        <span>Bengaluru</span>
+                        <span>20 December 2026</span>
+                    </div>
+                    <a href="#" class="event-button">Explore Event</a>
+                </article>
+
+                <article class="event-card"
+                    data-category="coding"
+                    data-mode="online">
+                    <span class="event-tag">CODING</span>
+                    <h2>CodeSprint Challenge</h2>
+                    <p>Test your programming skills through exciting coding challenges.</p>
+                    <div class="event-info">
+                        <span>Online</span>
+                        <span>25 December 2026</span>
+                    </div>
+                    <a href="#" class="event-button">Explore Event</a>
+                </article>
+
+                <article class="event-card"
+                    data-category="workshop"
+                    data-mode="offline">
+                    <span class="event-tag">WORKSHOP</span>
+                    <h2>AI Innovation Lab</h2>
+                    <p>Explore artificial intelligence and create your first AI prototype.</p>
+                    <div class="event-info">
+                        <span>Bengaluru</span>
+                        <span>28 December 2026</span>
+                    </div>
+                    <a href="#" class="event-button">Explore Event</a>
+                </article>
+
+                <article class="event-card"
+                    data-category="hackathon"
+                    data-mode="online">
+                    <span class="event-tag">HACKATHON</span>
+                    <h2>Web3 Buildathon</h2>
+                    <p>Explore blockchain technology and develop creative web solutions.</p>
+                    <div class="event-info">
+                        <span>Online</span>
+                        <span>5 January 2027</span>
+                    </div>
+                    <a href="#" class="event-button">Explore Event</a>
+                </article>
+
+                <article class="event-card"
+                    data-category="coding"
+                    data-mode="offline">
+                    <span class="event-tag">CODING</span>
+                    <h2>Code Quest</h2>
+                    <p>Solve programming problems and sharpen your logical thinking.</p>
+                    <div class="event-info">
+                        <span>Bengaluru</span>
+                        <span>10 January 2027</span>
+                    </div>
+                    <a href="#" class="event-button">Explore Event</a>
+                </article>
+
+                <article class="event-card"
+                    data-category="workshop"
+                    data-mode="online">
+                    <span class="event-tag">WORKSHOP</span>
+                    <h2>Frontend Masterclass</h2>
+                    <p>Learn the fundamentals of building modern and responsive websites.</p>
+                    <div class="event-info">
+                        <span>Online</span>
+                        <span>15 January 2027</span>
+                    </div>
+                    <a href="#" class="event-button">Explore Event</a>
+                </article>
+
+            </div>
+
+            <p id="noResults" hidden>No events found. Try another search.</p>
+
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a href="index.html" class="logo">DEVDOCK<span>.</span></a>
+        <p>Discover. Compete. Create.</p>
+        <p>© <span id="currentYear">2026</span> DevDock. All rights reserved.</p>
+    </footer>
+
+    <script src="events.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | DevDock</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .auth-section {
+            min-height: 85vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 430px;
+            padding: 40px;
+            background: #0b110a;
+            border: 1px solid #26351f;
+            border-radius: 18px;
+            box-shadow: 0 0 35px rgba(163, 255, 18, 0.08);
+        }
+
+        .auth-card h1 {
+            color: #a3ff12;
+            font-size: 32px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .auth-card p {
+            color: #aaa;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-card label {
+            display: block;
+            color: #eee;
+            margin-bottom: 8px;
+        }
+
+        .auth-card input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 22px;
+            background: #050805;
+            border: 1px solid #35452d;
+            border-radius: 8px;
+            color: white;
+            outline: none;
+        }
+
+        .auth-card input:focus {
+            border-color: #a3ff12;
+        }
+
+        .auth-card button {
+            width: 100%;
+            padding: 14px;
+            background: #a3ff12;
+            color: #050805;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .auth-card button:hover {
+            background: #8cdd0b;
+        }
+
+        .auth-switch {
+            margin-top: 25px;
+            color: #aaa;
+            text-align: center;
+        }
+
+        .auth-switch a {
+            color: #a3ff12;
+            text-decoration: none;
+        }
+
+        #login-message {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">DevDock<span>.</span></div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="signup.html">Sign Up</a></li>
+        </ul>
+    </nav>
+
+    <section class="auth-section">
+        <div class="auth-card">
+
+            <h1>Welcome Back</h1>
+            <p>Login to continue your DevDock journey.</p>
+
+            <form id="login-form">
+
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit">Login</button>
+
+                <p id="login-message" aria-live="polite"></p>
+
+            </form>
+
+            <div class="auth-switch">
+                Don't have an account?
+                <a href="signup.html">Create Account</a>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        document.getElementById("login-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            document.getElementById("login-message").textContent =
+                "Login page UI is working! Authentication will be connected later.";
+
+            document.getElementById("login-message").style.color = "#a3ff12";
+        });
+    </script>
+
+</body>
+</html>

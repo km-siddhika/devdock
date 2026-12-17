@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | DevDock</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <section class="auth-section">
+        <div class="auth-container">
+
+            <h1>Create Your Account</h1>
+            <p>Join DevDock and discover exciting tech opportunities.</p>
+
+            <form id="signup-form">
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Create a password"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input
+                        type="password"
+                        id="confirm-password"
+                        placeholder="Confirm your password"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn">
+                    Sign Up
+                </button>
+
+                <p id="signup-message"></p>
+
+            </form>
+
+            <p>
+                Already have an account?
+                <a href="login.html">Login</a>
+            </p>
+
+            <p>
+                <a href="index.html">Back to Home</a>
+            </p>
+
+        </div>
+    </section>
+
+    <script type="module">
+        import { supabase } from './supabase.js';
+
+        const signupForm = document.getElementById("signup-form");
+        const message = document.getElementById("signup-message");
+
+        signupForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const confirmPassword =
+                document.getElementById("confirm-password").value;
+
+            if (password !== confirmPassword) {
+                message.textContent = "Passwords do not match.";
+                message.style.color = "#ff5555";
+                return;
+            }
+
+            message.textContent = "Creating your account...";
+            message.style.color = "#a3ff12";
+
+            const { data, error } = await supabase.auth.signUp({
+                email: email,
+                password: password,
+                options: {
+                    data: {
+                        full_name: name
+                    }
+                }
+            });
+
+            if (error) {
+                message.textContent = error.message;
+                message.style.color = "#ff5555";
+                return;
+            }
+
+            if (data.session) {
+                message.textContent =
+                    "Account created successfully! You can now log in.";
+            } else {
+                message.textContent =
+                    "Account created! Please check your email to confirm your account.";
+            }
+
+            message.style.color = "#a3ff12";
+            signupForm.reset();
+        });
+    </script>
+
+</body>
+</html>

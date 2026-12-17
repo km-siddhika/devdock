@@ -1,0 +1,6 @@
+{
+  "name": "DevDock Temple Run",
+  "description": "An interactive 3D Temple Run scrolling platform for students to discover, register for, and host hackathons, coding competitions, and tech workshops.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
